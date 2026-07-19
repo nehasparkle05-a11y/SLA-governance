@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise SLA Governance Portal & Simulator</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for beautiful dashboards -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="logo-text">
+                    <h2>SLA Governance</h2>
+                    <span>Enterprise Portal</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="requirements">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Requirements & Scope</span>
+                </button>
+                <button class="nav-item" data-tab="config">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>Backend & Architecture</span>
+                </button>
+                <button class="nav-item" data-tab="simulator">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>SLA Simulator & Workbench</span>
+                </button>
+                <button class="nav-item" data-tab="reports">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Reports & Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="git-guide">
+                    <i class="fa-solid fa-code-commit"></i>
+                    <span>Git Setup & Conclusion</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span>Simulation Engine Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-title">
+                    <h1 id="tab-title">Requirements & Scope</h1>
+                    <p id="tab-subtitle">Strategic overview, stakeholder mapping, and implementation scope</p>
+                </div>
+                <div class="header-controls">
+                    <!-- Simulation quick status -->
+                    <div class="quick-sim-speed">
+                        <span>Speed:</span>
+                        <select id="header-speed-select">
+                            <option value="0">Paused</option>
+                            <option value="1" selected>Normal (1m = 1s)</option>
+                            <option value="5">5x Fast</option>
+                            <option value="20">20x Fast</option>
+                            <option value="60">60x Fast</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="btn-quick-incident">
+                        <i class="fa-solid fa-plus"></i> New Incident
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Tab Content Container -->
+            <div class="tab-viewport">
+                
+                <!-- TAB 1: REQUIREMENTS & SCOPE -->
+                <section class="tab-content active" id="tab-requirements">
+                    <div class="grid grid-2">
+                        <!-- Left Block: Business Objectives & Scope -->
+                        <div class="card card-glass animate-in">
+                            <h3><i class="fa-solid fa-bullseye text-primary"></i> Business Objectives & Scope</h3>
+                            <p class="mt-2 text-muted">Addressing corporate SLA violations through proactive governance, automation, and full audit accountability.</p>
+                            
+                            <div class="objectives-list mt-3">
+                                <div class="objective-item">
+                                    <div class="obj-icon"><i class="fa-solid fa-bell-slash"></i></div>
+                                    <div class="obj-body">
+                                        <h4>Early SLA Awareness</h4>
+                                        <p>Dynamic flow notifications triggered at 50% and 75% SLA consumption, alerting assignees and managers before breaches occur.</p>
+                                    </div>
+                                </div>
+                                <div class="objective-item">
+                                    <div class="obj-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                                    <div class="obj-body">
+                                        <h4>Improved Accountability</h4>
+                                        <p>Mandatory breach justification policies. IT assignees must document breach root-causes, acknowledged via Virtual Agent or incident form.</p>
+                                    </div>
+                                </div>
+                                <div class="objective-item">
+                                    <div class="obj-icon"><i class="fa-solid fa-file-shield"></i></div>
+                                    <div class="obj-body">
+                                        <h4>Audit Readiness</h4>
+                                        <p>Every SLA state change, alert, virtual agent acknowledgement, and justification comment is timestamped and logged for compliance reviews.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Block: Functional Scope & Target System -->
+                        <div class="card card-glass animate-in delay-1">
+                            <h3><i class="fa-solid fa-cubes text-secondary"></i> Functional Scope</h3>
+                            <div class="scope-badges mt-3">
+                                <span class="badge badge-primary"><i class="fa-solid fa-stopwatch"></i> SLA Monitoring</span>
+                                <span class="badge badge-success"><i class="fa-solid fa-robot"></i> Virtual Agent Integration</span>
+                                <span class="badge badge-warning"><i class="fa-solid fa-envelope"></i> Flows & Alerts</span>
+                                <span class="badge badge-info"><i class="fa-solid fa-chart-line"></i> Dashboard Analytics</span>
+                            </div>
+                            <div class="mt-4">
+                                <h4 class="small-title">Stakeholder RACI Mapping</h4>
+                                <div class="table-container mt-2">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Stakeholder Role</th>
+                                                <th>Responsibilities</th>
+                                                <th>RACI Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>IT Service Desk Agents</strong></td>
+                                                <td>Resolve incidents within SLA, acknowledge warnings, provide breach justifications.</td>
+                                                <td><span class="badge badge-success">Accountable</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>IT Managers</strong></td>
+                                                <td>Monitor team breach counts, approve justification waivers, review reporting dashboards.</td>
+                                                <td><span class="badge badge-info">Consulted</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>ServiceNow Admins</strong></td>
+                                                <td>Configure SLA definitions, business schedules, UI policies, and Flow Designer actions.</td>
+                                                <td><span class="badge badge-primary">Responsible</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Execution Roadmap -->
+                    <div class="card card-glass mt-4 animate-in delay-2">
+                        <h3><i class="fa-solid fa-map-location-dot text-accent"></i> Execution Roadmap</h3>
+                        <div class="timeline mt-3">
+                            <div class="timeline-step done">
+                                <div class="step-badge"><i class="fa-solid fa-check"></i></div>
+                                <h4>Phase 1: Planning</h4>
+                                <p>Business objectives defined, stakeholders aligned, requirement catalogs built.</p>
+                            </div>
+                            <div class="timeline-step done">
+                                <div class="step-badge"><i class="fa-solid fa-check"></i></div>
+                                <h4>Phase 2: Architecture</h4>
+                                <p>SLA schemas, custom fields (justifications), schedules, and update sets initialized.</p>
+                            </div>
+                            <div class="timeline-step active">
+                                <div class="step-badge"><span class="pulse-dot-small"></span></div>
+                                <h4>Phase 3: Integration</h4>
+                                <p>Flow designer triggers, UI policies configured, Virtual Agent dialog mappings created.</p>
+                            </div>
+                            <div class="timeline-step">
+                                <div class="step-badge">4</div>
+                                <h4>Phase 4: Validation</h4>
+                                <p>Execute the 11 key validation test cases, compile logs, build reporting dashboard.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: BACKEND & ARCHITECTURE -->
+                <section class="tab-content" id="tab-config">
+                    <div class="grid grid-2">
+                        <!-- Left Block: Data Architecture & Custom Fields -->
+                        <div class="card card-glass">
+                            <h3><i class="fa-solid fa-database text-primary"></i> ServiceNow Data Architecture</h3>
+                            <p class="text-muted mt-2">Custom database fields and configurations required on the <code>incident</code> and <code>task_sla</code> tables.</p>
+                            
+                            <div class="db-schema mt-3">
+                                <div class="schema-table">
+                                    <div class="table-header">Table: <code>incident</code></div>
+                                    <div class="schema-row">
+                                        <span class="col-field">u_sla_justification</span>
+                                        <span class="col-type">String (1000)</span>
+                                        <span class="col-desc">Reason for breaching the SLA</span>
+                                    </div>
+                                    <div class="schema-row">
+                                        <span class="col-field">u_sla_acknowledged</span>
+                                        <span class="col-type">Boolean</span>
+                                        <span class="col-desc">IT agent acknowledged the warning</span>
+                                    </div>
+                                    <div class="schema-row">
+                                        <span class="col-field">u_sla_ack_by</span>
+                                        <span class="col-type">Reference (sys_user)</span>
+                                        <span class="col-desc">Agent who acknowledged SLA warning</span>
+                                    </div>
+                                    <div class="schema-row">
+                                        <span class="col-field">u_sla_ack_time</span>
+                                        <span class="col-type">DateTime</span>
+                                        <span class="col-desc">Time when SLA warning was acknowledged</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <h4><i class="fa-solid fa-calendar-days text-info"></i> Business Schedule Configuration</h4>
+                                <div class="code-box mt-2">
+                                    <strong>Schedule Name:</strong> 8x5 Workday Schedule<br>
+                                    <strong>Hours:</strong> 08:00 to 17:00 (Monday - Friday)<br>
+                                    <strong>Timezone:</strong> US/Eastern<br>
+                                    <strong>Exclusions:</strong> US Federal Holidays (automated)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Block: SLA Rules & UI Policies -->
+                        <div class="card card-glass">
+                            <h3><i class="fa-solid fa-sliders text-secondary"></i> SLA & UI Policy Engine Rules</h3>
+                            <div class="accordion mt-3">
+                                <div class="accordion-item open">
+                                    <div class="accordion-trigger">
+                                        <span><i class="fa-solid fa-stopwatch"></i> SLA Start/Stop/Pause Conditions</span>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <ul class="rule-list">
+                                            <li><strong>Start Conditions:</strong> <code>Active = True</code> AND <code>SLA Justification is empty</code></li>
+                                            <li><strong>Pause Conditions:</strong> <code>Incident State = Awaiting Customer</code> OR <code>State = Pending Vendor</code></li>
+                                            <li><strong>Stop Conditions:</strong> <code>Incident State = Resolved</code> OR <code>State = Closed</code></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item open">
+                                    <div class="accordion-trigger">
+                                        <span><i class="fa-solid fa-shield-halved"></i> UI Policy: SLA Breach Justification Access</span>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </div>
+                                    <div class="accordion-content">
+                                        <ul class="rule-list">
+                                            <li><strong>Trigger:</strong> <code>Incident SLA Breached = True</code></li>
+                                            <li><strong>Actions:</strong>
+                                                <ul>
+                                                    <li>Make <code>u_sla_justification</code> field <strong>Visible = True</strong></li>
+                                                    <li>Make <code>u_sla_justification</code> field <strong>Mandatory = True</strong></li>
+                                                    <li>Make <code>u_sla_justification</code> field <strong>Read-Only = False</strong> (when logged in as Assignee)</li>
+                                                    <li>Make <code>u_sla_justification</code> field <strong>Read-Only = True</strong> (for all other users to ensure integrity)</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flow Designer Flow Diagram -->
+                    <div class="card card-glass mt-4">
+                        <h3><i class="fa-solid fa-diagram-project text-accent"></i> Flow Designer: Proactive Notification Flow</h3>
+                        <p class="text-muted mt-1">Automated workflow that runs on SLA creation. Designed for zero-code proactive alerts.</p>
+                        <div class="flow-designer-diagram mt-3">
+                            <div class="flow-node trigger">
+                                <div class="node-icon"><i class="fa-solid fa-bolt"></i></div>
+                                <h4>Trigger</h4>
+                                <p>SLA Record Created</p>
+                            </div>
+                            <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="flow-node wait">
+                                <div class="node-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                                <h4>Wait 50%</h4>
+                                <p>Wait until 50% elapsed</p>
+                            </div>
+                            <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="flow-node action">
+                                <div class="node-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <h4>50% Alert</h4>
+                                <p>Email Assignee (Warning)</p>
+                            </div>
+                            <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="flow-node wait">
+                                <div class="node-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                                <h4>Wait 75%</h4>
+                                <p>Wait until 75% elapsed</p>
+                            </div>
+                            <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="flow-node action danger">
+                                <div class="node-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                                <h4>75% Escalation</h4>
+                                <p>Email Assignee + Manager (At Risk)</p>
+                            </div>
+                            <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="flow-node wait">
+                                <div class="node-icon"><i class="fa-solid fa-clock"></i></div>
+                                <h4>Breach (100%)</h4>
+                                <p>Apply UI Policies & lock fields</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: SLA SIMULATOR & WORKBENCH -->
+                <section class="tab-content" id="tab-simulator">
+                    <div class="layout-simulation">
+                        
+                        <!-- Left Panel: Test Cases & Simulation Engine -->
+                        <div class="sim-left-panel">
+                            <!-- Test Case Suite -->
+                            <div class="card card-glass">
+                                <h3><i class="fa-solid fa-flask text-primary"></i> Validation Testing Suite</h3>
+                                <p class="text-muted small-text">Click "Run" on any test case to run the simulation, update the database, and verify requirements step-by-step.</p>
+                                
+                                <div class="test-case-list mt-2">
+                                    <div class="test-case-card" id="tc-1">
+                                        <div class="tc-header">
+                                            <span class="tc-num">TC 01</span>
+                                            <h4>Incident Creation</h4>
+                                            <button class="btn btn-xs btn-outline" onclick="runTestCase(1)">Run</button>
+                                        </div>
+                                        <p class="tc-desc">Simulate new incident creation; verify default status and fields.</p>
+                                        <div class="tc-status"><span class="status-dot-grey"></span> Idle</div>
+                                    </div>
+                                    
+                                    <div class="test-case-card" id="tc-2">
+                                        <div class="tc-header">
+                                            <span class="tc-num">TC 02</span>
+                                            <h4>SLA Attachment</h4>
+                                            <button class="btn btn-xs btn-outline" onclick="runTestCase(2)">Run</button>
+                                        </div>
+                                        <p class="tc-desc">Attach P1/P2/P3 SLA definition and start the countdown timer.</p>
+                                        <div class="tc-status"><span class="status-dot-grey"></span> Idle</div>
+                                    </div>
+
+                                    <div class="test-case-card" id="tc-3">
+                                        <div class="tc-header">
+                                            <span class="tc-num">TC 03</span>
+                                            <h4>SLA At Risk Trigger</h4>
+                                            <button class="btn btn-xs btn-outline" onclick="runTestCase(3)">Run</button>
+                                        </div>
+                                        <p class="tc-desc">Advance simulation to 75% elapsed SLA; trigger warning states.</p>
+                                        <div class="tc-status"><span class="status-dot-grey"></span> Idle</div>
+                                    </div>
+
+                                    <div class="test-case-card" id="tc-4">
+                                        <div class="tc-header">
+                                            <span class="tc-num">TC 04</span>
+                                            <h4>SLA Email Notification</h4>
+                                            <button class="btn btn-xs btn-outline" onclick="runTestCase(4)">Run</button>
+                                        </div>
+                                        <p class="tc-desc">Check Flow Designer generated email alert mockups.</p>
+                                        <div class="tc-status"><span class="status-dot-grey"></span> Idle</div>
+                                    </div>
+
+                                    <div class="test-case-card" id="tc-5">
+                                        <div class="tc-header">
+                                            <span class="tc-num">TC 05</span>
+                                            <h4>UI Policy - Assignee</h4>
+                                            <button class="btn btn-xs btn-outline" onclick="runTestCase(5)">Run</button>
+                                        </div>
+                                        <p class="tc-desc">Verify SLA justification field is mandatory only on breach.</p>
+                                        <div class="tc-status"><span class="status-dot-grey"></span> Idle</div>
+                                    </div>
+
+                                    <div class="test-case-card" id="tc-6">
+                                        <div class="tc-header">
+                                            <span class="tc-num">TC 06</span>
+                                            <h4>Virtual Agent Invocation</h4>
+                                            <button class="btn btn-xs btn-outline" onclick="runTestCase(6)">Run</button>
+                                        </div>
+                                        <p class="tc-desc">Open the Virtual Agent console and initiate conversational greeting.</p>
+                                        <div class="tc-status"><span class="status-dot-grey"></span> Idle</div>
+                                    </div>
+
+                                    <div class="test-case-card" id="tc-7">
+                                        <div class="tc-header">
+                                            <span class="tc-num">TC 07</span>
+                                            <h4>VA SLA Acknowledgement</h4>
+                                            <button class="btn btn-xs btn-outline" onclick="runTestCase(7)">Run</button>
+                                        </div>
+                                        <p class="tc-desc">Submit SLA acknowledgement comment through Virtual Agent conversation.</p>
+                                        <div class="tc-status"><span class="status-dot-grey"></span> Idle</div>
+                                    </div>
+                                    
+                                    <div class="test-case-card" id="tc-8">
+                                        <div class="tc-header">
+                                            <span class="tc-num">TC 08</span>
+                                            <h4>Breaches by Reason Report</h4>
+                                            <button class="btn btn-xs btn-outline" onclick="runTestCase(8)">Run</button>
+                                        </div>
+                                        <p class="tc-desc">Analyze and update chart displaying SLA breaches categorized by reason.</p>
+                                        <div class="tc-status"><span class="status-dot-grey"></span> Idle</div>
+                                    </div>
+
+                                    <div class="test-case-card" id="tc-9">
+                                        <div class="tc-header">
+                                            <span class="tc-num">TC 09</span>
+                                            <h4>Ack vs Unack Report</h4>
+                                            <button class="btn btn-xs btn-outline" onclick="runTestCase(9)">Run</button>
+                                        </div>
+                                        <p class="tc-desc">View pie chart of acknowledged vs unacknowledged SLA violations.</p>
+                                        <div class="tc-status"><span class="status-dot-grey"></span> Idle</div>
+                                    </div>
+
+                                    <div class="test-case-card" id="tc-10">
+                                        <div class="tc-header">
+                                            <span class="tc-num">TC 10</span>
+                                            <h4>Pending Justifications</h4>
+                                            <button class="btn btn-xs btn-outline" onclick="runTestCase(10)">Run</button>
+                                        </div>
+                                        <p class="tc-desc">List all breached incidents currently lacking justifications.</p>
+                                        <div class="tc-status"><span class="status-dot-grey"></span> Idle</div>
+                                    </div>
+
+                                    <div class="test-case-card" id="tc-11">
+                                        <div class="tc-header">
+                                            <span class="tc-num">TC 11</span>
+                                            <h4>SLA Governance View</h4>
+                                            <button class="btn btn-xs btn-outline" onclick="runTestCase(11)">Run</button>
+                                        </div>
+                                        <p class="tc-desc">Check the overall executive dashboard metrics for SLA compliance.</p>
+                                        <div class="tc-status"><span class="status-dot-grey"></span> Idle</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Panel: Incident Grid, State & Timeline Control -->
+                        <div class="sim-right-panel">
+                            <!-- Simulation Control Panel -->
+                            <div class="card card-glass card-compact">
+                                <div class="sim-toolbar">
+                                    <div class="toolbar-title">
+                                        <i class="fa-solid fa-circle-play text-success"></i>
+                                        <strong>Simulation Controls</strong>
+                                    </div>
+                                    <div class="toolbar-controls">
+                                        <button class="btn btn-icon btn-outline-alt" id="btn-play-pause" title="Pause/Play Sim">
+                                            <i class="fa-solid fa-pause"></i>
+                                        </button>
+                                        <button class="btn btn-icon btn-outline-alt" id="btn-reset-sim" title="Reset Simulation Data">
+                                            <i class="fa-solid fa-rotate-left"></i>
+                                        </button>
+                                        <span class="sim-time-display"><i class="fa-regular fa-clock"></i> Sim Time: <span id="sim-clock">10:24:00</span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Incident Workbench Grid -->
+                            <div class="card card-glass mt-3">
+                                <div class="workbench-header">
+                                    <h3><i class="fa-solid fa-list-ul text-primary"></i> Incident SLA Workbench</h3>
+                                    <button class="btn btn-sm btn-primary" onclick="showNewIncidentModal()">
+                                        <i class="fa-solid fa-plus"></i> Create Incident
+                                    </button>
+                                </div>
+                                <div class="table-container mt-2">
+                                    <table id="table-incidents">
+                                        <thead>
+                                            <tr>
+                                                <th>Number</th>
+                                                <th>Short Description</th>
+                                                <th>Priority</th>
+                                                <th>State</th>
+                                                <th>Assignee</th>
+                                                <th>SLA Progress</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="incidents-body">
+                                            <!-- Dynamic rows injected here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Incident Detail Editor (UI Policy Tester) -->
+                            <div class="card card-glass mt-3" id="incident-detail-panel" style="display:none;">
+                                <div class="detail-header">
+                                    <h3><i class="fa-solid fa-pen-to-square text-secondary"></i> Incident SLA Fields Form</h3>
+                                    <button class="close-btn" onclick="hideDetailPanel()">&times;</button>
+                                </div>
+                                <form id="incident-edit-form" class="mt-2 grid grid-2">
+                                    <div>
+                                        <label>Incident Number</label>
+                                        <input type="text" id="edit-inc-num" readonly>
+                                    </div>
+                                    <div>
+                                        <label>Short Description</label>
+                                        <input type="text" id="edit-inc-desc" readonly>
+                                    </div>
+                                    <div>
+                                        <label>Priority</label>
+                                        <input type="text" id="edit-inc-priority" readonly>
+                                    </div>
+                                    <div>
+                                        <label>Incident State</label>
+                                        <select id="edit-inc-state" onchange="onStateChange()">
+                                            <option value="New">New</option>
+                                            <option value="In Progress">In Progress</option>
+                                            <option value="Awaiting Customer">Awaiting Customer (Pause SLA)</option>
+                                            <option value="Resolved">Resolved (Stop SLA)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label>Assignee</label>
+                                        <select id="edit-inc-assignee" onchange="onAssigneeChange()">
+                                            <option value="Unassigned">Unassigned</option>
+                                            <option value="Agent Alex">Agent Alex (Service Desk)</option>
+                                            <option value="Agent Bob">Agent Bob (Service Desk)</option>
+                                            <option value="Manager Maria">Manager Maria (Incident Lead)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label>SLA Status</label>
+                                        <input type="text" id="edit-sla-status" readonly>
+                                    </div>
+                                    
+                                    <!-- UI Policy Fields -->
+                                    <div class="col-span-2 ui-policy-field" id="field-ack-container">
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="edit-sla-ack" onchange="onAckChange()">
+                                            <label for="edit-sla-ack"><strong>SLA Acknowledged</strong> (u_sla_acknowledged)</label>
+                                        </div>
+                                        <div class="ack-metadata mt-1" id="ack-meta-view" style="display:none;">
+                                            Acknowledged by: <span id="ack-meta-user">-</span> at <span id="ack-meta-time">-</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-span-2 ui-policy-field" id="field-justification-container">
+                                        <label id="justification-label"><strong>SLA Breach Justification *</strong> (u_sla_justification)</label>
+                                        <textarea id="edit-sla-justification" rows="2" placeholder="Describe the breach reason here..." oninput="onJustificationChange()"></textarea>
+                                        <p class="field-error-text" id="justification-error">Justification is required for breached SLAs!</p>
+                                    </div>
+                                    
+                                    <div class="col-span-2 text-right mt-2">
+                                        <button type="button" class="btn btn-outline" onclick="hideDetailPanel()">Cancel</button>
+                                        <button type="button" class="btn btn-primary" onclick="saveIncidentDetails()">Save Changes</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Flow Designer Notifications Log -->
+                            <div class="card card-glass mt-3">
+                                <h3><i class="fa-solid fa-envelope-open-text text-accent"></i> Active Notification Logs (Email Dispatcher)</h3>
+                                <div class="notification-log mt-2" id="notification-inbox">
+                                    <div class="log-placeholder">No notifications triggered yet. Run the simulation to trigger SLA alert thresholds.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: REPORTS & DASHBOARD -->
+                <section class="tab-content" id="tab-reports">
+                    <!-- KPI Scorecards -->
+                    <div class="grid grid-4 animate-in">
+                        <div class="kpi-card">
+                            <span class="kpi-icon"><i class="fa-solid fa-chart-line text-success"></i></span>
+                            <div class="kpi-content">
+                                <h4>SLA Compliance Rate</h4>
+                                <span class="kpi-value" id="kpi-compliance">100.0%</span>
+                                <span class="kpi-desc">Target: &gt; 95%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-icon"><i class="fa-solid fa-hourglass-end text-danger"></i></span>
+                            <div class="kpi-content">
+                                <h4>Breached SLAs</h4>
+                                <span class="kpi-value" id="kpi-breached">0</span>
+                                <span class="kpi-desc">Action Required</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-icon"><i class="fa-solid fa-handshake-angle text-info"></i></span>
+                            <div class="kpi-content">
+                                <h4>Acknowledged Breaches</h4>
+                                <span class="kpi-value" id="kpi-acknowledged">0</span>
+                                <span class="kpi-desc">VA or Form Input</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-icon"><i class="fa-solid fa-circle-exclamation text-warning"></i></span>
+                            <div class="kpi-content">
+                                <h4>Pending Justification</h4>
+                                <span class="kpi-value" id="kpi-pending-just">0</span>
+                                <span class="kpi-desc">Required for audits</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="grid grid-2 mt-4 animate-in delay-1">
+                        <!-- Chart 1: SLA Breaches by Reason -->
+                        <div class="card card-glass">
+                            <h3><i class="fa-solid fa-chart-bar text-primary"></i> SLA Breaches by Reason</h3>
+                            <p class="text-muted small-text">Audit category breakdown for all recorded breaches.</p>
+                            <div class="chart-wrapper mt-3">
+                                <canvas id="chart-breach-reasons"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Chart 2: Acknowledgement Ratio -->
+                        <div class="card card-glass">
+                            <h3><i class="fa-solid fa-chart-pie text-secondary"></i> Acknowledgement Compliance</h3>
+                            <p class="text-muted small-text">Percentage of breaches that have been formally acknowledged by agents.</p>
+                            <div class="chart-wrapper mt-3">
+                                <canvas id="chart-acknowledgement"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pending Justification Table -->
+                    <div class="card card-glass mt-4 animate-in delay-2">
+                        <h3><i class="fa-solid fa-triangle-exclamation text-warning"></i> Audit Exception Report: Pending SLA Justifications</h3>
+                        <p class="text-muted mt-1">This report lists all breached incidents requiring justification from the assignee before closing the SLA audit cycle.</p>
+                        <div class="table-container mt-2">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Incident</th>
+                                        <th>Priority</th>
+                                        <th>Assignee</th>
+                                        <th>Breach Time</th>
+                                        <th>SLA Status</th>
+                                        <th>Justification Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reports-pending-body">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 5: GIT SETUP & CONCLUSION -->
+                <section class="tab-content" id="tab-git-guide">
+                    <div class="grid grid-2">
+                        <!-- Left Block: Conclusion & Summary -->
+                        <div class="card card-glass animate-in">
+                            <h3><i class="fa-solid fa-graduation-cap text-success"></i> SLA Governance Conclusion</h3>
+                            <p class="mt-2 text-muted">This SLA Governance Portal validates all aspects of proactive SLA tracking. By moving from reactive firefighting to automated workflows, the business secures:</p>
+                            
+                            <ul class="conclusion-list mt-3">
+                                <li>
+                                    <div class="concl-icon"><i class="fa-solid fa-shield-halved text-success"></i></div>
+                                    <div>
+                                        <h4>100% Audit Readiness</h4>
+                                        <p>Mandatory breach fields ensure that no incident is resolved without identifying why SLAs were missed, providing granular dashboard logs for quarterly business reviews.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="concl-icon"><i class="fa-solid fa-robot text-primary"></i></div>
+                                    <div>
+                                        <h4>Zero-friction Acknowledgement</h4>
+                                        <p>IT Service desk agents can review warnings and acknowledge breaches seamlessly in under 10 seconds via conversational Virtual Agent chatbot prompts.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="concl-icon"><i class="fa-solid fa-gauge-high text-info"></i></div>
+                                    <div>
+                                        <h4>Proactive Risk Mitigation</h4>
+                                        <p>Early automated email notifications triggered at 50% and 75% thresholds reduce breach occurrences by providing warning visibility to managers.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Right Block: Git Integration Guide -->
+                        <div class="card card-glass animate-in delay-1">
+                            <h3><i class="fa-solid fa-code-commit text-primary"></i> Git Push & Hand-off Instructions</h3>
+                            <p class="text-muted mt-2">All files for this project are created inside a standalone repository folder. Follow these simple steps to push the project code to your Git hosting platform (GitHub, GitLab, or Bitbucket):</p>
+                            
+                            <div class="git-instructions-steps mt-3">
+                                <div class="git-step">
+                                    <span class="num">1</span>
+                                    <div>
+                                        <strong>Open Terminal in Project Directory</strong>
+                                        <pre class="code-line">cd C:\Users\LENOVO\.gemini\antigravity\scratch\sla-governance-portal</pre>
+                                    </div>
+                                </div>
+                                <div class="git-step">
+                                    <span class="num">2</span>
+                                    <div>
+                                        <strong>Initialize Git Repository</strong>
+                                        <pre class="code-line">git init</pre>
+                                    </div>
+                                </div>
+                                <div class="git-step">
+                                    <span class="num">3</span>
+                                    <div>
+                                        <strong>Add files and Commit</strong>
+                                        <pre class="code-line">git add .
+git commit -m "feat: Add Enterprise SLA Governance Portal and interactive Simulator"</pre>
+                                    </div>
+                                </div>
+                                <div class="git-step">
+                                    <span class="num">4</span>
+                                    <div>
+                                        <strong>Link Remote and Push</strong>
+                                        <pre class="code-line">git branch -M main
+git remote add origin &lt;your-git-repo-url&gt;
+git push -u origin main</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Floating/Embedded Virtual Agent Chatbot -->
+        <div class="virtual-agent-widget" id="va-widget">
+            <div class="va-header" onclick="toggleVirtualAgent()">
+                <div class="va-title">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>Virtual Agent</span>
+                    <span class="pulse-dot-small ml-1"></span>
+                </div>
+                <div class="va-toggle-btn"><i class="fa-solid fa-chevron-up" id="va-chevron"></i></div>
+            </div>
+            <div class="va-body">
+                <div class="va-chats" id="va-chats-container">
+                    <div class="chat chat-system">
+                        <p>Virtual Agent initialized. System status: Online.</p>
+                    </div>
+                    <div class="chat chat-agent">
+                        <p>Hello! I am your SLA Governance Virtual Agent. You can query your active SLAs, acknowledge at-risk items, or submit breach justifications here.</p>
+                    </div>
+                </div>
+                <div class="va-actions" id="va-quick-actions">
+                    <button class="btn btn-xs btn-outline" onclick="vaSendOption('check_slas')">🔍 Check Active SLAs</button>
+                    <button class="btn btn-xs btn-outline" onclick="vaSendOption('view_warnings')">⚠️ View At-Risk Warns</button>
+                    <button class="btn btn-xs btn-outline" onclick="vaSendOption('list_breaches')">🚫 List Breached SLAs</button>
+                </div>
+                <div class="va-input-area">
+                    <input type="text" id="va-user-msg" placeholder="Type a message..." onkeypress="handleVaKeyPress(event)">
+                    <button class="btn btn-primary btn-icon-only" onclick="vaSendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Notification Modal -->
+    <div class="modal" id="email-modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-envelope-open-text"></i> Email Dispatch Preview</h3>
+                <button class="close-btn" onclick="closeEmailModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="email-envelope-headers">
+                    <div><strong>From:</strong> <code>it.governance@enterprise.com</code> (ServiceNow Notification Engine)</div>
+                    <div><strong>To:</strong> <span id="email-to">-</span></div>
+                    <div><strong>Subject:</strong> <span id="email-subject" class="text-primary">-</span></div>
+                </div>
+                <div class="email-body-preview" id="email-body-content">
+                    <!-- Email body goes here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeEmailModal()">Close Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Incident Modal -->
+    <div class="modal" id="new-incident-modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-plus"></i> Create New Incident</h3>
+                <button class="close-btn" onclick="closeNewIncidentModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="new-incident-form">
+                    <div class="form-group">
+                        <label for="new-inc-desc">Short Description</label>
+                        <input type="text" id="new-inc-desc" placeholder="e.g. Email server down" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-inc-priority">Priority</label>
+                        <select id="new-inc-priority">
+                            <option value="P1 - Critical">P1 - Critical (1 Hour SLA)</option>
+                            <option value="P2 - High">P2 - High (4 Hour SLA)</option>
+                            <option value="P3 - Moderate" selected>P3 - Moderate (8 Hour SLA)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-inc-assignee">Assignee</label>
+                        <select id="new-inc-assignee">
+                            <option value="Unassigned" selected>Unassigned</option>
+                            <option value="Agent Alex">Agent Alex (Service Desk)</option>
+                            <option value="Agent Bob">Agent Bob (Service Desk)</option>
+                            <option value="Manager Maria">Manager Maria (Incident Lead)</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeNewIncidentModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitNewIncident()">Create & Start SLA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guided Test Case Modal Tour overlay -->
+    <div class="guide-toast" id="guide-toast">
+        <div class="toast-header">
+            <strong>Guided Testing Assistant</strong>
+            <button onclick="hideGuideToast()">&times;</button>
+        </div>
+        <div class="toast-body" id="guide-toast-body">
+            This is a guided step text.
+        </div>
+    </div>
+
+    <!-- JS Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
